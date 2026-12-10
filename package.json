@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "esbuild web/main.ts --bundle --format=esm --target=es2022 --outfile=public/app.js",
-    "prestart": "npm run build",
+    "prestart": "npm install --no-audit --no-fund --loglevel=error && npm run check && npm run build",
     "start": "node server.ts",
     "dev": "npm run build && (npm run build -- --watch=forever & node --watch server.ts)",
     "test": "node --test test/*.test.ts",

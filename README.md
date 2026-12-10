@@ -6,10 +6,16 @@ The page an operations lead opens first: what got worse, how bad is it, and wher
 
 Requires **Node 22.18+**, which runs TypeScript directly, so the server needs no compile step.
 
+One command, from a fresh clone:
+
 ```bash
-npm install      # dev tools only: typescript, esbuild, @types/node
-npm start        # builds the page, then serves http://localhost:3000
-npm run dev      # same, but restarts the server and rebuilds the page on file changes
+npm start        # installs, type-checks, runs the 38 tests, builds the page, serves http://localhost:3000
+```
+
+It refuses to start if the type-check or any test fails. Other scripts:
+
+```bash
+npm run dev      # dev server: restarts on backend changes, rebuilds the page on web/ changes
 npm test         # 38 tests: data cleaning, metrics, API
 npm run check    # type-check + tests
 ```
