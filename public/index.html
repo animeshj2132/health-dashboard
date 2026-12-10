@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Health</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%232a78d6'/><path d='M3 9h2.5l1.5-4 2 7 1.5-3H13' stroke='white' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  // Apply saved theme before paint to avoid a flash.
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M3 9h2.5l1.5-4 2 7 1.5-3H13"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">Service Health</div>
+        <div class="brand-sub" id="data-window">Loading…</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="dq-open" type="button" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 1.5 13.5h13L8 1.5Zm0 4.5v3.5m0 2v.01"/></svg>
+        <span id="dq-count">Data fixes</span>
+      </button>
+      <button class="btn btn-ghost btn-icon" id="theme" type="button" aria-label="Toggle colour theme">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Filters scope everything below them. -->
+  <section class="filterbar" aria-label="Filters">
+    <div class="segmented" role="radiogroup" aria-label="Date range" id="presets">
+      <button type="button" role="radio" data-days="7">Last 7 days</button>
+      <button type="button" role="radio" data-days="14">Last 14 days</button>
+      <button type="button" role="radio" data-days="0">All data</button>
+      <button type="button" role="radio" data-days="-1">Custom</button>
+    </div>
+    <div class="custom-range" id="custom-range" hidden>
+      <input type="date" id="from" aria-label="From date">
+      <span class="muted">to</span>
+      <input type="date" id="to" aria-label="To date">
+    </div>
+
+    <div class="picker" id="picker">
+      <button type="button" class="picker-btn" id="picker-btn" aria-haspopup="listbox" aria-expanded="false">
+        <span class="picker-label">Service</span>
+        <span class="picker-value" id="picker-value">All services</span>
+        <svg class="icon chev" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+      </button>
+      <ul class="picker-list" id="picker-list" role="listbox" tabindex="-1" hidden></ul>
+    </div>
+
+    <button type="button" class="btn btn-link" id="reset" hidden>Clear filters</button>
+    <p class="field-error" id="range-error" role="alert" hidden></p>
+  </section>
+
+  <div id="content" class="content">
+    <section class="card attention" id="attention" aria-live="polite"></section>
+
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2 id="chart-title">Daily trend</h2>
+          <p class="card-sub" id="chart-sub"></p>
+        </div>
+        <div class="tabs" role="tablist" id="tabs">
+          <button type="button" role="tab" data-m="errorRate">Error rate</button>
+          <button type="button" role="tab" data-m="p95">p95 latency</button>
+          <button type="button" role="tab" data-m="requests">Requests</button>
+          <button type="button" role="tab" data-m="cost">Cost</button>
+        </div>
+      </div>
+      <div class="chart" id="chart" tabindex="0" aria-label="Daily trend chart. Use left and right arrow keys to read values."></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Services</h2>
+          <p class="card-sub" id="table-sub"></p>
+        </div>
+        <label class="search">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <input type="search" id="search" placeholder="Filter by service or region" aria-label="Filter services">
+        </label>
+      </div>
+      <div class="table-wrap"><table id="table"></table></div>
+    </section>
+  </div>
+</main>
+
+<div class="drawer-backdrop" id="dq-backdrop" hidden></div>
+<aside class="drawer" id="dq-drawer" role="dialog" aria-modal="true" aria-labelledby="dq-title" hidden>
+  <div class="drawer-head">
+    <div>
+      <h2 id="dq-title">Data quality</h2>
+      <p class="card-sub">Problems found in the source file and how each was handled. Nothing is changed silently.</p>
+    </div>
+    <button class="btn btn-ghost btn-icon" id="dq-close" type="button" aria-label="Close">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <ol class="issues" id="issues"></ol>
+</aside>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

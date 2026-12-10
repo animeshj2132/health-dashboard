@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Generated output
+/public/app.js
+/public/app.js.map
+/dist/
+/build/
+/coverage/
+*.tsbuildinfo
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+*.pem
+*.key
+
+# Logs and local tooling
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
